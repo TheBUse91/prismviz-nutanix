@@ -1,0 +1,11 @@
+.superpowers/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+*.spec
+.pytest_cache/
+exports/
+.ws_path.txt
+.buildvenv/
