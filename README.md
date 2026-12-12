@@ -59,6 +59,43 @@ procédure pour fabriquer soi-même le `PrismViz.exe` à partir du code source.
 
 ---
 
+## Personnaliser les noms conviviaux
+
+Les noms de clusters et d'hôtes fournis dans ce dépôt sont des **exemples
+fictifs** (« Cluster Windows Site A », « Host Linux #1 Site B »…), sans lien
+avec une infrastructure réelle. Pour afficher **vos propres noms** à la place
+des codes techniques renvoyés par Prism Central, modifiez le fichier
+[`prismviz/labels.py`](prismviz/labels.py) :
+
+1. Ouvrez `prismviz/labels.py` dans un éditeur de texte.
+2. Dans les tables `_CLUSTERS` et `_HOSTS`, remplacez chaque ligne par vos
+   données, au format `"CODE-PRISM": "Nom lisible"` — le **code** est le nom
+   exact renvoyé par Prism Central, le **nom lisible** est ce que vous voulez
+   voir à l'écran. Exemple (codes à remplacer par les vôtres) :
+
+   ```python
+   _CLUSTERS = {
+       "VOTRE-CODE-CLUSTER-1": "Cluster Windows Bâtiment principal",
+   }
+   _HOSTS = {
+       "VOTRE-CODE-HOTE-1": "Serveur Windows n°1 Bâtiment principal",
+   }
+   ```
+
+3. Le code est automatiquement ajouté en suffixe à l'affichage (pour rester
+   recherchable), donc n'écrivez que le nom lisible dans la valeur.
+4. Un code **absent** de ces tables s'affiche tel quel (le nom brut de Prism).
+   Vous pouvez donc ne renseigner que les entités qui vous intéressent, voire
+   **laisser les tables vides** : l'application affichera alors simplement les
+   noms Prism bruts.
+
+> 💡 Pour que ce changement se retrouve dans le `PrismViz.exe`, il faut
+> **reconstruire l'exécutable** après modification — voir la procédure dans
+> [docs/DOCUMENTATION_TECHNIQUE.md](docs/DOCUMENTATION_TECHNIQUE.md).
+> Les noms ne sont **pas** modifiables depuis l'application elle-même.
+
+---
+
 ## Structure du dépôt
 
 ```
