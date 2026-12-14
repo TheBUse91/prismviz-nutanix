@@ -63,6 +63,15 @@ def test_entity_view_cpu_caption_shows_topology(qapp):
     assert "2 sockets" in cap and "48 cœurs" in cap
 
 
+def test_entity_view_vm_cpu_caption_shows_vcpu(qapp):
+    # Sous la jauge CPU d'une VM : le nombre de vCPU (sockets × cœurs).
+    v = EntityView()
+    vm = Entity("vm", "V1", "web", memory_bytes=8 * GIB,
+                num_cpu_sockets=2, num_cpu_cores=2)
+    v.show_usage(vm, _usage([5], [30], [2]), "1h")
+    assert v.cpu_gauge.caption_text() == "4 vCPU"
+
+
 def test_entity_view_vm_removes_storage_from_legend(qapp):
     v = EntityView()
     host = Entity("host", "H1", "node-3", cluster_ext_id="CL1", memory_bytes=256 * GIB)

@@ -37,6 +37,8 @@ VMS_PAGE = {
             "extId": "V1",
             "cluster": {"extId": "CL1"},
             "memorySizeBytes": 8589934592,  # 8 GiB
+            "numSockets": 2,
+            "numCoresPerSocket": 2,
         },
     ],
     "metadata": {"totalAvailableResults": 1},

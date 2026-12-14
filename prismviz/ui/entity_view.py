@@ -9,7 +9,14 @@ import pyqtgraph as pg
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from ..entities import Entity
-from ..stats import Series, UsageSeries, bytes_to_go, format_pair, format_cpu_topology
+from ..stats import (
+    Series,
+    UsageSeries,
+    bytes_to_go,
+    format_pair,
+    format_cpu_topology,
+    format_vcpu,
+)
 from .gauges import Gauge
 
 _CPU_PEN = pg.mkPen("#3b82f6", width=2)
@@ -80,10 +87,13 @@ class EntityView(QWidget):
 
         is_vm = entity.kind == "vm"
 
-        # CPU : sous le rond, nb de sockets / cœurs (clusters & hosts).
-        cpu_caption = "" if is_vm else format_cpu_topology(
-            entity.num_cpu_sockets, entity.num_cpu_cores
-        )
+        # CPU : sous le rond, les vCPU pour une VM, sinon sockets / cœurs.
+        if is_vm:
+            cpu_caption = format_vcpu(entity.num_cpu_sockets, entity.num_cpu_cores)
+        else:
+            cpu_caption = format_cpu_topology(
+                entity.num_cpu_sockets, entity.num_cpu_cores
+            )
         self.cpu_gauge.set_value(usage.cpu_pct.last(), cpu_caption)
 
         ram_last = usage.ram_pct.last()

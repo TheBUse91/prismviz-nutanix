@@ -123,6 +123,13 @@ def format_cpu_topology(sockets: int | None, cores: int | None) -> str:
     return " · ".join(parts)
 
 
+def format_vcpu(sockets: int | None, cores: int | None) -> str:
+    """« N vCPU » pour une VM (N = sockets × cœurs/socket) ; '' si inconnu."""
+    if not sockets or not cores:
+        return ""
+    return f"{sockets * cores} vCPU"
+
+
 def _parse_ts(s: str) -> datetime:
     if s.endswith("Z"):
         s = s[:-1] + "+00:00"

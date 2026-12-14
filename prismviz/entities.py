@@ -107,6 +107,7 @@ def list_vms(c) -> list[Entity]:
             ),
             memory_bytes=d.get("memorySizeBytes"),
             num_cpu_cores=d.get("numCoresPerSocket"),
+            num_cpu_sockets=d.get("numSockets"),
         )
         for d in items
     ]

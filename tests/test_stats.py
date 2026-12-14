@@ -18,6 +18,7 @@ from prismviz.stats import (
     fetch_entity_usage,
     format_capacity,
     format_cpu_topology,
+    format_vcpu,
 )
 from tests.fixtures.stats_samples import (
     HOST_STATS_TOPLEVEL,
@@ -231,6 +232,17 @@ def test_format_cpu_topology():
     assert format_cpu_topology(None, 48) == "48 cœurs"
     assert format_cpu_topology(2, None) == "2 sockets"
     assert format_cpu_topology(None, None) == ""
+
+
+def test_format_vcpu():
+    # vCPU = sockets × cœurs par socket.
+    assert format_vcpu(2, 2) == "4 vCPU"
+    assert format_vcpu(1, 1) == "1 vCPU"
+    assert format_vcpu(4, 8) == "32 vCPU"
+    # Topologie incomplète ou inconnue -> rien.
+    assert format_vcpu(2, None) == ""
+    assert format_vcpu(None, 4) == ""
+    assert format_vcpu(None, None) == ""
 
 
 def test_format_capacity_auto_unit():

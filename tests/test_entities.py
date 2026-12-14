@@ -108,6 +108,15 @@ def test_list_vms_parses_memory_bytes():
     assert vms[0].kind == "vm"
 
 
+def test_list_vms_parses_vcpu_topology():
+    # Pour une VM, sockets = numSockets et cœurs = numCoresPerSocket,
+    # d'où vCPU = sockets × cœurs.
+    c = FakeClient([VMS_PAGE])
+    vms = list_vms(c)
+    assert vms[0].num_cpu_sockets == 2
+    assert vms[0].num_cpu_cores == 2
+
+
 def test_fetch_all_follows_pages():
     c = FakeClient(paged(total=140, per_page=100))
     items = _fetch_all(c, "clustermgmt/v4.0/config/hosts", page_size=100)
